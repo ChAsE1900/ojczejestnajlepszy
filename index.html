@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Prezent świąteczny 🎁</title>
+
+  <style>
+    :root {
+      --bg:#071022;
+      --accent:#e9b949;
+      --muted:#9aa4b2;
+    }
+
+    * {
+      box-sizing:border-box;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+    }
+
+    body {
+      margin:0;
+      background:linear-gradient(180deg,#04111b,#071827);
+      color:#eef6ff;
+      padding:18px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .page {
+      width:100%;
+      max-width:480px;
+      background:rgba(255,255,255,0.03);
+      border-radius:18px;
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    #confettiCanvas {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:30;
+    }
+
+    header {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .brand {
+      width:52px;
+      height:52px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#0b1220,#111827);
+      display:grid;
+      place-items:center;
+      color:var(--accent);
+      font-weight:700;
+      font-size:20px;
+    }
+
+    h1 {
+      margin:0;
+      font-size:20px;
+    }
+
+    .subtitle {
+      margin-top:3px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .tree-wrap {
+      width:100%;
+      display:grid;
+      place-items:center;
+      margin:10px 0 20px;
+    }
+
+    .tree {
+      width:200px;
+      height:260px;
+      animation:pop 0.8s ease-out both;
+    }
+
+    @keyframes pop {
+      0% { transform:scale(0.6) translateY(-20px); opacity:0; }
+      100% { transform:scale(1) translateY(0); opacity:1; }
+    }
+
+    .wishBox {
+      background:rgba(255,255,255,0.05);
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      margin-bottom:20px;
+    }
+
+    .wishBox h2 {
+      margin:0 0 6px;
+      font-size:17px;
+    }
+
+    .wishBox p {
+      margin:0;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .preview {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+
+    .glove {
+      width:180px;
+      height:180px;
+    }
+
+    .wrap-glove {
+      animation:float 3s ease-in-out infinite;
+      transform-origin:50% 60%;
+    }
+
+    @keyframes float {
+      0% { transform:translateY(0) rotate(-3deg); }
+      50% { transform:translateY(-6px) rotate(2deg); }
+      100% { transform:translateY(0) rotate(-3deg); }
+    }
+
+    .colors {
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .dot {
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,0.05);
+      border:2px solid rgba(255,255,255,0.08);
+      font-weight:700;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .dot.selected {
+      outline:3px solid rgba(233,185,73,0.2);
+      box-shadow:0 6px 14px rgba(233,185,73,0.12);
+    }
+
+    .actions {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      width:100%;
+      margin-top:20px;
+    }
+
+    button {
+      padding:14px;
+      font-size:15px;
+      font-weight:700;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      width:100%;
+    }
+
+    .btn-primary {
+      background:linear-gradient(90deg,var(--accent),#f6d07b);
+      color:#08101b;
+    }
+
+    .btn-ghost {
+      background:rgba(255,255,255,0.06);
+      color:#dbeaff;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    footer {
+      text-align:center;
+      padding-top:16px;
+      font-size:13px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <canvas id="confettiCanvas"></canvas>
+
+    <header>
+      <div class="brand">SV</div>
+      <div>
+        <h1>Tata jest najlepszy</h1>
+        <div class="subtitle">Kocham Cię 🎄</div>
+      </div>
+    </header>
+
+    <div class="tree-wrap">
+      <svg class="tree" viewBox="0 0 200 300">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#0e7b2d"/>
+            <stop offset="1" stop-color="#0b5c24"/>
+          </linearGradient>
+        </defs>
+
+        <polygon points="100,8 110,30 132,34 116,50 120,72 100,60 80,72 84,50 68,34 90,30" fill="#ffd966"/>
+
+        <g transform="translate(0,24)">
+          <path d="M20 80 L100 0 L180 80 Z" fill="url(#g1)"/>
+          <path d="M12 120 L100 36 L188 120 Z" fill="url(#g1)"/>
+          <path d="M4 170 L100 88 L196 170 Z" fill="url(#g1)"/>
+        </g>
+
+        <rect x="86" y="176" width="28" height="36" rx="6" fill="#5a2f11"/>
+      </svg>
+    </div>
+
+    <div class="wishBox">
+      <h2>Proszę Tato ❤️</h2>
+      <p>Serpenti Rękawice — Wybór: <strong id="wishColorText">Czarne</strong></p>
+    </div>
+
+    <div class="preview">
+      <div class="glove">
+        <svg viewBox="0 0 200 200">
+          <g class="wrap-glove">
+            <path id="gloveMain" d="M40 90c0-30 20-34 30-34s40 6 46 22 8 36-10 52-52 6-66-10-0-28 0-30z" fill="#0b0b0b"/>
+            <ellipse id="gloveAccent" cx="95" cy="100" rx="28" ry="18" fill="#cfcfcf" opacity="0.18"/>
+          </g>
+        </svg>
+      </div>
+
+      <strong id="colorLabel">Czarne</strong>
+
+      <div class="colors">
+        <div class="dot selected" data-name="Czarne" data-main="#0b0b0b" data-accent="#cfcfcf">Cz</div>
+        <div class="dot" data-name="Szare" data-main="#b9bfc6" data-accent="#6b6f76">Sz</div>
+        <div class="dot" data-name="Złote" data-main="#d4a017" data-accent="#0a0a0a">Zł</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="copyBtn" class="btn-ghost">Kopiuj wiadomość</button>
+      <button id="waBtn" class="btn-primary">Otwórz WhatsApp</button>
+    </div>
+
+    <footer>Wesołych Świąt, Tato 🎄</footer>
+  </div>
+
+<script>
+// CONFETTI
+(function(){
+  const canvas=document.getElementById('confettiCanvas');
+  const ctx=canvas.getContext('2d');
+  let W=canvas.width=window.innerWidth;
+  let H=canvas.height=window.innerHeight;
+
+  window.addEventListener('resize',()=>{
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+  });
+
+  function rand(a,b){return Math.random()*(b-a)+a}
+  const colors=['#ffd966','#ff6b6b','#7bd389','#9ad1ff','#e9b949'];
+  const arr=[];
+
+  function spawn(x,y,count=80){
+    for(let i=0;i<count;i++){
+      arr.push({
+        x:x+rand(-20,20),
+        y:y+rand(-10,10),
+        vx:rand(-5,5),
+        vy:rand(-8,-2),
+        rot:rand(0,360),
+        vr:rand(-8,8),
+        size:rand(5,10),
+        color:colors[Math.floor(rand(0,colors.length))],
+        life:rand(50,110)
+      });
+    }
+  }
+
+  function update(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=arr.length-1;i>=0;i--){
+      const p=arr[i];
+      p.vy+=0.2;
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life--;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+      if(p.y>H+40||p.life<=0) arr.splice(i,1);
+    }
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener('load',()=>{
+    spawn(window.innerWidth/2,180,120);
+    update();
+  });
+
+  window._confetti=spawn;
+})();
+
+// INTERACTION
+(function(){
+  const dots=document.querySelectorAll('.dot');
+  const gloveMain=document.getElementById('gloveMain');
+  const gloveAccent=document.getElementById('gloveAccent');
+  const label=document.getElementById('colorLabel');
+  const wish=document.getElementById('wishColorText');
+
+  let selected={name:'Czarne',main:'#0b0b0b',accent:'#cfcfcf'};
+
+  function update(){
+    gloveMain.setAttribute('fill',selected.main);
+    gloveAccent.setAttribute('fill',selected.accent);
+    label.textContent=selected.name;
+    wish.textContent=selected.name;
+  }
+
+  dots.forEach(d=>{
+    d.addEventListener('click',()=>{
+      dots.forEach(x=>x.classList.remove('selected'));
+      d.classList.add('selected');
+      selected={name:d.dataset.name,main:d.dataset.main,accent:d.dataset.accent};
+      update();
+
+      if(window._confetti){
+        const r=d.getBoundingClientRect();
+        window._confetti(r.left+r.width/2,r.top+r.height/2,25);
+      }
+    });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',async()=>{
+    const msg=`Tato ❤️\n\nMarzę o rękawicach Serpenti — kolor: ${selected.name}.\n\nByłbym mega szczęśliwy! 🎁`;
+    await navigator.clipboard.writeText(msg);
+  });
+
+  document.getElementById('waBtn').addEventListener('click',()=>{
+    const text=`Tato ❤️\n\nBardzo chciałbym rękawice *Serpenti* — kolor: ${selected.name}.\n\nByłbym bardzo szczęśliwy! 🎁`;
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>
